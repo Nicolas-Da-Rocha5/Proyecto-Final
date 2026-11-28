@@ -40,14 +40,13 @@
     btnPiedraJ2.addEventListener("click", funcionPiedra);
     btnPapelJ2.addEventListener("click", funcionPapel);
     btnTijeraJ2.addEventListener("click", funcionTijera);
-
+ 
     btnPiedra.disabled = true;
     btnPapel.disabled = true;
     btnTijera.disabled = true;
     btnPiedraJ2.disabled = true;
     btnPapelJ2.disabled = true;
     btnTijeraJ2.disabled = true;
-
 
 // Funcion pausarTemporizador
 
@@ -323,7 +322,6 @@ function elegirGanador(){
         }
 
         segundosRestantes = tiempoVolver;
-        //tiempoRestanteTexto.innerHTML = "El juego ha terminado, será redirigido a la página principal en: 6 segundos";
 
         temporizador = setInterval(()=>{
             segundosRestantes--;

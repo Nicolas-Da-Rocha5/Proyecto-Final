@@ -92,13 +92,13 @@ function comprobarGanador() {
                     turnoJugador = 2;
                     ganadorRonda.innerHTML = null;
                     tiempoRestanteTexto.innerHTML = null;
-                    adivinaNumero.disabled = false;
+                    adivinaNumero.disabled = true;
                     inicioJuego();
                 } else {
                     turnoJugador = 1;
                     ganadorRonda.innerHTML = null;
                     tiempoRestanteTexto.innerHTML = null;
-                    adivinaNumero.disabled = false;
+                    adivinaNumero.disabled = true;
                     inicioJuego();
                 }
             }
@@ -118,34 +118,8 @@ function comprobarGanador() {
 
             if (rondaJuego == 1) {
                 rondaJuego = 2;
-            } else if (rondaJuego == 2) {
-                rondaJuego = 3;
-            } else if (rondaJuego == 3) {
 
-                if (contadorPuntajeJ1 == contadorPuntajeJ2){
-                    ganadorFinal.innerHTML = "Fue un empate, nadie ha ganado";
-                } else if (contadorPuntajeJ1 > contadorPuntajeJ2){
-                    ganadorFinal.innerHTML = "El ganador es el Jugador 1";
-                } else if (contadorPuntajeJ1 < contadorPuntajeJ2){
-                    ganadorFinal.innerHTML = "El ganador es el Jugador 2";
-                }              
-
-                pausarTemporizador();
                 segundosRestantes = tiempoVolver;
-
-                temporizador = setInterval(() =>{
-                    segundosRestantes--;
-                    tiempoRestanteTexto.innerHTML = `El juego ha terminado, se volverá a la página principal en ${segundosRestantes} segundos`;
-                    adivinaNumero.disabled = false;
-                    
-                    if(segundosRestantes <=0){
-                        pausarTemporizador();
-                        location.href = "index.html";
-                    }
-                }, 800);
-            }
-
-            segundosRestantes = tiempoVolver;
 
             temporizador = setInterval(() => {
                 segundosRestantes--;
@@ -170,6 +144,59 @@ function comprobarGanador() {
                 }
 
             }, 800);
+            } else if (rondaJuego == 2) {
+                rondaJuego = 3;
+
+                segundosRestantes = tiempoVolver;
+
+                temporizador = setInterval(() => {
+                segundosRestantes--;
+                tiempoRestanteTexto.innerHTML = `La siguiente ronda empezará en ${segundosRestantes} segundos`;
+
+                if (segundosRestantes <= 0) {
+                    pausarTemporizador();
+
+                    if (turnoJugador == 1) {
+                        turnoJugador = 2;
+                        ganadorRonda.innerHTML = null;
+                        tiempoRestanteTexto.innerHTML = null;
+                        adivinaNumero.disabled = false;
+                        inicioJuego();
+                    } else {
+                        turnoJugador = 1;
+                        ganadorRonda.innerHTML = null;
+                        tiempoRestanteTexto.innerHTML = null;
+                        adivinaNumero.disabled = false;
+                        inicioJuego();
+                    }
+                }
+
+            }, 800);
+
+            } else if (rondaJuego == 3) {
+
+                if (contadorPuntajeJ1 == contadorPuntajeJ2){
+                    ganadorFinal.innerHTML = "Fue un empate, nadie ha ganado";
+                } else if (contadorPuntajeJ1 > contadorPuntajeJ2){
+                    ganadorFinal.innerHTML = "El ganador es el Jugador 1";
+                } else if (contadorPuntajeJ1 < contadorPuntajeJ2){
+                    ganadorFinal.innerHTML = "El ganador es el Jugador 2";
+                }              
+
+                pausarTemporizador();
+                segundosRestantes = tiempoVolver;
+
+                temporizador = setInterval(() =>{
+                    segundosRestantes--;
+                    tiempoRestanteTexto.innerHTML = `El juego ha terminado, se volverá a la página principal en ${segundosRestantes} segundos`;
+                    adivinaNumero.disabled = false;
+                    
+                    if(segundosRestantes <=0){
+                        pausarTemporizador();
+                        location.href = "index.html";
+                    }
+                }, 800);
+            }
 
     }
 
