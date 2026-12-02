@@ -30,7 +30,7 @@ body {
 
 h1 {
     text-align: center;
-    font-size: clamp(28px, 4vw, 46px);
+    font-size: 28px;
     font-family:"ADELIA";
     color: #fffa00;
     margin: 7px;
@@ -39,7 +39,7 @@ h1 {
 h2 {
     text-align: center;
     color: #ffbb00;
-    font-size: clamp(18px, 2vw, 27px);
+    font-size: 18px;
     font-family:"ADELIA";
     margin:8px;
 }
@@ -60,7 +60,7 @@ p:empty {
 
 button {
     width: 85%;
-    margin: 4px 0;
+    margin: 4px;
     padding: 6px;
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     font-size: 16px;
@@ -80,7 +80,7 @@ img {
 /* PIEDRA, PAPEL O TIJERA */
 .botonesPiedraPapelTijera {
     display: flex;
-    flex: 1 1 auto;
+    flex: auto;
     width: 100%;
     min-height: 0;
     margin: 2px 0;
@@ -92,12 +92,10 @@ img {
 
 .contenedorBotones {
     display: flex;
-    flex: 1 1 0;
+    flex: auto;
     flex-direction: column;
     width: 45%;
     height: 100%;
-    min-width: 0;
-    min-height: 0;
     margin: 0;
     padding: 0;
     align-items: center;
@@ -110,13 +108,13 @@ img {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    flex: 0 1 auto;
-    width: clamp(90px, 10vw, 120px) !important;
-    height: clamp(75px, 11vh, 95px) !important;
+    flex: auto;
+    width: 90px;
+    height: 75px;
     min-height: 0;
     margin: 2px 0;
     padding: 4px;
-    font-size: clamp(10px, 1vw, 14px);
+    font-size: 10px;
 }
 
 .botonesJ1 img, .botonesJ2 img {
@@ -131,31 +129,29 @@ img {
 }
 
 .botonesJ1:hover, .botonesJ2:hover {
-    width: clamp(90px, 10vw, 120px) !important;
+    width: 95%;
 }
 
 #btnIniciarJuego {
-    flex: 0 0 auto;
+    flex: auto;
     margin: -5px 0 4px;
-    transform: translateY(-18px);
-    width: min(70vw, 420px);
+    width: 85%;
     padding: 7px 12px;
     border: 5px solid #ffbb00;
     background-color: #00c8ff;
     font-family: broadway;
-    font-size: clamp(18px, 2.5vw, 28px);
+    font-size: 18px;
 }
 
 #btnIniciarJuego:hover {
-    width: min(70vw, 420px);
+    width: 95%;
 }
 
 footer {
     display: flex;
-    flex: 0 0 auto;
+    flex: auto;
     flex-direction: row;
     width: 100%;
-    min-height: 52px;
     margin: 0;
     padding: 4px 10px;
     align-items: center;
@@ -168,14 +164,13 @@ footer {
 
 footer p {
     margin: 2px;
-    font-size: clamp(11px, 1.3vw, 16px);
+    font-size: 11px;
 }
 
 .contenedorPuntaje {
     display: flex;
-    flex: 1 1 0;
+    flex: auto;
     flex-direction: column;
-    min-width: 0;
     margin: 0;
     padding: 2px;
     align-items: center;
@@ -185,17 +180,17 @@ footer p {
 /* ADIVINA EL NÚMERO */
 .botones {
     display: flex;
-    flex: 0 0 auto;
+    flex: auto;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: min(75vw, 620px);
-    height: clamp(70px, 15vh, 120px);
+    width: 50%;
+    height: 70px;
     min-height: 0;
     padding: 8px;
     border: 5px solid #ffbb00;
     background-color: #00c8ff;
-    font-size: clamp(18px, 2.5vw, 28px);
+    font-size: 18px;
 }
 
 #adivina {
@@ -208,14 +203,13 @@ footer p {
 }
 
 #adivina:hover, #adivinaNumero:hover {
-    width: min(75vw, 620px);
+    width: 95%;
     transition: all 0.3s;
 }
 
 .desc {
     padding-top: 4px;
-    font-size: clamp(14px, 1.5vw, 18px);
-}
+    font-size: 14px;
 
 
 .inp {
@@ -225,7 +219,7 @@ footer p {
 
 .botonselec {
     display: flex;
-    flex: 0 1 auto;
+    flex: auto;
     width: 100%;
     padding: 40px;
     align-items: center;
@@ -234,7 +228,7 @@ footer p {
 }
 
 .piedrajuego, .numerojuego {
-    flex: 0 1 auto;
+    flex: auto;
     width:200px;
     height:150px;
     margin: 0;
@@ -244,18 +238,17 @@ footer p {
 }
 
 .piedrajuego:hover, .numerojuego:hover {
-    width: min(38vw, 300px);
+    width: 300px;
 }
 
 .msj {
-    font-size: clamp(13px, 1.6vw, 20px);
+    font-size: 13px;
     font-family: Arial, Helvetica, sans-serif;
-    margin: 4px 0;
+    margin: 4px;
 }
 
-.btnMinijuego {
-    flex: 0 0 auto;
-    width:450px;
+.btnMinijuego{
+    width:500px;
     height:60px;
     padding: 8px;
     border: 5px solid #ffbb00;
@@ -265,6 +258,7 @@ footer p {
     transition: all 0.3s;
 }
 
-.btnMinijuego:hover {
-    width: min(65vw, 400px);
+.btnMinijuego:hover{}
+    width: 100%;
+    transition: all 0.3s;
 }
