@@ -238,7 +238,8 @@ function funcionTijera(){
 
 function elegirGanador(){
 
-    pausarTemporizador();
+    clearInterval(temporizador);
+    temporizador = null;
 
     if(eleccionJugador1 == eleccionJugador2){ // Posibilidad 1: Empate
         ganadorFinal.innerHTML = "No hay ganador, hubo un empate";
@@ -286,7 +287,8 @@ function elegirGanador(){
             tiempoRestanteTexto.innerHTML = `La siguiente ronda empezará en ${segundosRestantes} segundos`;
 
             if (segundosRestantes <=0){
-                pausarTemporizador();
+                clearInterval(temporizador);
+                temporizador = null;
                 turnoJugador = 1;
                 rondaJuego = 2;
                 inicioJuego();
@@ -302,7 +304,8 @@ function elegirGanador(){
             tiempoRestanteTexto.innerHTML = `La siguiente ronda empezará en ${segundosRestantes} segundos`;
 
             if (segundosRestantes <=0){
-                pausarTemporizador();
+                clearInterval(temporizador);
+                temporizador = null;
                 eleccionJugador1 = 0;
                 eleccionJugador2 = 0;
                 turnoJugador = 1;
@@ -328,7 +331,8 @@ function elegirGanador(){
             tiempoRestanteTexto.innerHTML = `El juego ha terminado, será redirigido a la página principal en ${segundosRestantes} segundos`;
             
             if(segundosRestantes <=0){
-                pausarTemporizador();
+                clearInterval(temporizador);
+                temporizador = null;
                 location.href = "index.html"; // Redirecciona a la página principal tras haber pasado 6 segundos de espera
             }
         }, 800);

@@ -57,7 +57,7 @@ p {
     text-align: center;
     margin: 6px;
     font-family:"ADELIA";
-    font-size: 25px;
+    font-size: 20px;
     font-weight: bold;
     color: #c0ffec;
 }
@@ -218,6 +218,7 @@ footer p {
 
 #adivina:hover, #adivinaNumero:hover {
     width: min(75vw, 620px);
+    transition: all 0.3s;
 }
 
 .desc {
