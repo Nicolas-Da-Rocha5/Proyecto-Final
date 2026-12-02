@@ -1,3 +1,4 @@
+
 @font-face {
   font-family:"ADELIA";
   src: url("fuentes/ADELIA.otf")
@@ -28,7 +29,8 @@ body {
     width: 100%;
     margin: 0;
     padding: 8px 16px;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     background-image: url("imagenes/fondo3.avif");
     background-size: cover;
     background-position: center;
@@ -37,7 +39,7 @@ body {
 
 h1 {
     text-align: center;
-    font-size:60px;
+    font-size: clamp(28px, 4vw, 46px);
     font-family:"ADELIA";
     color: #fffa00;
     margin: 7px;
@@ -48,12 +50,12 @@ h2 {
     color: #ffbb00;
     font-size: clamp(18px, 2vw, 27px);
     font-family:"ADELIA";
-    margin:30px;
+    margin:8px;
 }
 
 p {
     text-align: center;
-    margin: 30px;
+    margin: 6px;
     font-family:"ADELIA";
     font-size: 25px;
     font-weight: bold;
@@ -113,13 +115,23 @@ img {
 }
 
 .botonesJ1, .botonesJ2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     flex: 0 1 auto;
-    width: clamp(58px, 10vh, 92px) !important;
-    height: clamp(58px, 10vh, 92px) !important;
+    width: clamp(90px, 10vw, 120px) !important;
+    height: clamp(75px, 11vh, 95px) !important;
     min-height: 0;
     margin: 2px 0;
     padding: 4px;
     font-size: clamp(10px, 1vw, 14px);
+}
+
+.botonesJ1 img, .botonesJ2 img {
+    width: 100%;
+    height: 65%;
+    object-fit: contain;
 }
 
 .botonesJ2 {
@@ -128,11 +140,13 @@ img {
 }
 
 .botonesJ1:hover, .botonesJ2:hover {
-    width: clamp(58px, 10vh, 92px) !important;
+    width: clamp(90px, 10vw, 120px) !important;
 }
 
 #btnIniciarJuego {
     flex: 0 0 auto;
+    margin: -5px 0 4px;
+    transform: translateY(-18px);
     width: min(70vw, 420px);
     padding: 7px 12px;
     border: 5px solid #ffbb00;
@@ -159,6 +173,11 @@ footer {
     border-top: 4px solid #ffbb00;
     border-bottom: 4px solid #ffbb00;
     background-color: #00c8ff;
+}
+
+footer p {
+    margin: 2px;
+    font-size: clamp(11px, 1.3vw, 16px);
 }
 
 .contenedorPuntaje {
@@ -257,4 +276,3 @@ footer {
 .btnMinijuego:hover {
     width: min(65vw, 400px);
 }
-
