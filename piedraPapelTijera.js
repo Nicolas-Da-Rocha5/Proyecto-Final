@@ -20,7 +20,7 @@
 
     // Variables Extras
 
-        let eleccionJugador1 = 0;
+        let eleccionJugador1 = 0; 
         let eleccionJugador2 = 0;
         let rondaJuego = 1;
         let turnoJugador = 1;
@@ -28,8 +28,8 @@
         let contadorPuntajeJ2 = 0;
         let contadorPuntajeTextoJ1 = document.getElementById("contadorPuntajeTextoJ1");
         let contadorPuntajeTextoJ2 = document.getElementById("contadorPuntajeTextoJ2");
-        let juegoTerminado = document.getElementById("juegoTerminado");
-        let ganadorFinal = document.getElementById("ganadorFinal");
+        let juegoTerminado = document.getElementById("juegoTerminado"); 
+        let ganadorFinal = document.getElementById("ganadorFinal"); // Indica el ganador final en base al puntaje al terminar las tres rondas
 
 // Botones
 
@@ -41,31 +41,31 @@
     btnPapelJ2.addEventListener("click", funcionPapel);
     btnTijeraJ2.addEventListener("click", funcionTijera);
  
-    btnPiedra.disabled = true;
-    btnPapel.disabled = true;
-    btnTijera.disabled = true;
-    btnPiedraJ2.disabled = true;
-    btnPapelJ2.disabled = true;
-    btnTijeraJ2.disabled = true;
+    // Si el juego no se inicia, los botones permanecen desactivados para que no puedan ser utilizados
+
+        btnPiedra.disabled = true;
+        btnPapel.disabled = true;
+        btnTijera.disabled = true;
+        btnPiedraJ2.disabled = true;
+        btnPapelJ2.disabled = true;
+        btnTijeraJ2.disabled = true;
 
 // Funcion pausarTemporizador
 
 function pausarTemporizador(){
-    clearInterval(temporizador);
-    temporizador = null;
+    clearInterval(temporizador); // Detiene el intervalo que se está ejecutando, deteniendo el reloj en el proceso para que luego se pueda volver a utilizar
+    temporizador = null; // Mantiene la variable creada, sin embargo, no le brinda ningún valor
 
-    if ((turnoJugador == 1) && (eleccionJugador1 == 0)){
+    if ((turnoJugador == 1) && (eleccionJugador1 == 0)){ // Si en el turno del jugador 1 este no elige, se cambia de turno y se vuelve a iniciar el juego 
         turnoJugador = 2;
         inicioJuego();
-    } else if ((turnoJugador == 2) && (eleccionJugador2 == 0)){
+    } else if ((turnoJugador == 2) && (eleccionJugador2 == 0)){ // Si en el turno del jugador 2 este no elige, se cambia de turno y se calcula el ganador 
         turnoJugador = 1;
         elegirGanador();
     }
 }
 
 function inicioJuego(){
-
-    console.log("Se inicio el juego");
 
     if (rondaJuego == 1){
         document.getElementById("rondaTexto").innerHTML = "Ronda: 01 de 03";
@@ -78,21 +78,27 @@ function inicioJuego(){
     if (turnoJugador == 1){
 
         document.getElementById("turnoJugadorTexto").innerHTML = "Turno del Jugador 1";
-        btnPiedra.disabled = false;
-        btnPapel.disabled = false;
-        btnTijera.disabled = false;
-        btnPiedraJ2.disabled = true;
-        btnPapelJ2.disabled = true;
-        btnTijeraJ2.disabled = true;
+        
+        // Si es el turno del jugador 1, sus botones se habilitan para que pueda elegir 
 
-        segundosRestantes = tiempoTurno;
+            btnPiedra.disabled = false;
+            btnPapel.disabled = false;
+            btnTijera.disabled = false;
 
-        temporizador = setInterval(()=>{ // Duración del turno
+        // En el turno del jugador 1, los botones del jugador 2 se mantienen desactivados
+
+            btnPiedraJ2.disabled = true;
+            btnPapelJ2.disabled = true;
+            btnTijeraJ2.disabled = true;
+
+        segundosRestantes = tiempoTurno; // Los segundos del temporizador se definen en 16 segundos, ideal para que el jugador sea capaz de pensar y decidir entre Piedra, Papel o Tijera
+
+        temporizador = setInterval(()=>{ // Se establece el intervalo, el cual fue definido con 800 milisegundos
 
             segundosRestantes--; // Se resta un segundo al contador
             tiempoRestanteTexto.innerHTML = `El tiempo restante es: ${segundosRestantes} segundos`;
 
-            if(segundosRestantes <=0){
+            if(segundosRestantes <=0){ // Cuando termina el contador, se detiene el intervalo
                 pausarTemporizador();
             }
         
@@ -101,24 +107,30 @@ function inicioJuego(){
     } else if (turnoJugador == 2){
 
         document.getElementById("turnoJugadorTexto").innerHTML = "Turno del Jugador 2";
-        btnPiedraJ2.disabled = false;
-        btnPapelJ2.disabled = false;
-        btnTijeraJ2.disabled = false;
-        btnPiedra.disabled = true;
-        btnPapel.disabled = true;
-        btnTijera.disabled = true;
 
-        segundosRestantes = tiempoTurno;
+        // Si es el turno del jugador 2, sus botones se habilitan para que pueda elegir 
+            btnPiedraJ2.disabled = false;
+            btnPapelJ2.disabled = false;
+            btnTijeraJ2.disabled = false;
+
+        // En el turno del jugador 2, los botones del jugador 1 se mantienen desactivados
+
+            btnPiedra.disabled = true;
+            btnPapel.disabled = true;
+            btnTijera.disabled = true;
+
+        segundosRestantes = tiempoTurno; // Los segundos del temporizador se definen en 16 segundos, ideal para que el jugador sea capaz de pensar y decidir entre Piedra, Papel o Tijera
+
     
-        temporizador = setInterval(() => {
-            segundosRestantes--;
+        temporizador = setInterval(() => { // Se establece el intervalo, el cual fue definido con 800 milisegundos
+            segundosRestantes--; // Se resta un segundo al contador
             tiempoRestanteTexto.innerHTML = `El tiempo restante es: ${segundosRestantes} segundos`;
 
-            if(segundosRestantes <= 0){
+            if(segundosRestantes <= 0){ // Cuando termina el contador, se detiene el intervalo
                 pausarTemporizador();
             }
 
-        }, 800);
+        }, 800); // Cada 800 milisegundos se descuenta 1 segundo al contador
 
     }
 
@@ -134,11 +146,11 @@ function funcionPiedra(){
 
         eleccionJugador1 = 1;
         pausarTemporizador();
-        segundosRestantes = tiempoVolver;
-
+        segundosRestantes = tiempoVolver; // Los segundos del temporizador se definen en 16 segundos, ideal para que se pueda cambiar de turno y/o de ronda
+        
         temporizador = setInterval(()=>{
             segundosRestantes--;
-            tiempoRestanteTexto.innerHTML = `El siguiente turno empezará en: ${segundosRestantes} segundos`;
+            tiempoRestanteTexto.innerHTML = `El siguiente turno empezara en: ${segundosRestantes} segundos`;
 
             if (segundosRestantes <=0){
                 pausarTemporizador();
@@ -176,7 +188,7 @@ function funcionPapel(){
 
         temporizador = setInterval(()=>{
             segundosRestantes--;
-            tiempoRestanteTexto.innerHTML = `El siguiente turno empezará en: ${segundosRestantes} segundos`;
+            tiempoRestanteTexto.innerHTML = `El siguiente turno empezara en: ${segundosRestantes} segundos`;
 
             if (segundosRestantes <=0){
                 pausarTemporizador();
@@ -213,7 +225,7 @@ function funcionTijera(){
 
         temporizador = setInterval(()=>{
             segundosRestantes--;
-            tiempoRestanteTexto.innerHTML = `El siguiente turno empezará en: ${segundosRestantes} segundos`;
+            tiempoRestanteTexto.innerHTML = `El siguiente turno empezara en: ${segundosRestantes} segundos`;
 
             if (segundosRestantes <=0){
                 pausarTemporizador();
@@ -284,10 +296,11 @@ function elegirGanador(){
 
         temporizador = setInterval(() =>{
             segundosRestantes--;
-            tiempoRestanteTexto.innerHTML = `La siguiente ronda empezará en ${segundosRestantes} segundos`;
+            tiempoRestanteTexto.innerHTML = `La siguiente ronda empezara en ${segundosRestantes} segundos`;
 
             if (segundosRestantes <=0){
                 clearInterval(temporizador);
+                ganadorFinal.innerHTML = null;
                 temporizador = null;
                 turnoJugador = 1;
                 rondaJuego = 2;
@@ -301,11 +314,12 @@ function elegirGanador(){
 
         temporizador = setInterval(() =>{
             segundosRestantes--;
-            tiempoRestanteTexto.innerHTML = `La siguiente ronda empezará en ${segundosRestantes} segundos`;
+            tiempoRestanteTexto.innerHTML = `La siguiente ronda empezara en ${segundosRestantes} segundos`;
 
             if (segundosRestantes <=0){
                 clearInterval(temporizador);
                 temporizador = null;
+                ganadorFinal.innerHTML = null;
                 eleccionJugador1 = 0;
                 eleccionJugador2 = 0;
                 turnoJugador = 1;
@@ -328,7 +342,7 @@ function elegirGanador(){
 
         temporizador = setInterval(()=>{
             segundosRestantes--;
-            tiempoRestanteTexto.innerHTML = `El juego ha terminado, será redirigido a la página principal en ${segundosRestantes} segundos`;
+            tiempoRestanteTexto.innerHTML = `El juego ha terminado, sera redirigido a la pagina principal en ${segundosRestantes} segundos`;
             
             if(segundosRestantes <=0){
                 clearInterval(temporizador);

@@ -7,23 +7,21 @@ let iniciarJuego = document.getElementById("adivina");
 let adivinaNumero = document.getElementById("adivinaNumero");
 let turnoJugador = 1;
 let rondaJuego = 1;
-let numeroAdivinarJugador1;
-let numeroAdivinarJugador2;
-let numeroAdivinadoJugador1;
-let numeroAdivinadoJugador2;
+let numeroAdivinarJugador1; // Número brindado por el jugador 1, para que el jugador 2 pueda adivinar
+let numeroAdivinarJugador2; // Número brindado por el jugador 2, para que el jugador 1 pueda adivinar
+let numeroAdivinadoJugador1; // Número brindado por el jugador 1, en su intento de adivinar
+let numeroAdivinadoJugador2; // Número brindado por el jugador 2, en su intento de adivinar
 let contadorPuntajeJ1 = 0;
 let contadorPuntajeJ2 = 0;
 let ganadorRonda = document.getElementById("ganadorRonda");
 let ganadorFinal = document.getElementById("ganadorFinal");
 
-adivinaNumero.disabled = true;
+adivinaNumero.disabled = true; // Para que el jugador adivine el numero, el jugador contrario tiene que brindarlo. De otra manera, el juego no avanzará
 
 iniciarJuego.addEventListener("click", inicioJuego);
 adivinaNumero.addEventListener("click", adivinarNumero);
 
 function inicioJuego() {
-
-    console.log("Se inicio el juego");
 
     if (rondaJuego == 1) {
         document.getElementById("rondaTexto").innerHTML = "Ronda: 01 de 03";
@@ -36,20 +34,28 @@ function inicioJuego() {
     if (turnoJugador == 1) {
 
         numeroAdivinarJugador2 = prompt("Jugador 2, elija un número del 1 al 10 para que el Jugador 1 pueda adivinar:");
-        numeroAdivinarJugador2 = parseInt(numeroAdivinarJugador2);
-        adivinaNumero.disabled = false;
-        iniciarJuego.disabled = true;
+
+        while((numeroAdivinarJugador2 > 10) || (numeroAdivinarJugador2 < 1)){ // Si el jugador rompe las reglas y NO elige un número entre el 1 y el 10, el juego no avanzará
+             numeroAdivinarJugador2 = prompt("Por favor, Jugador 2, elija un número del 1 al 10 para que el Jugador 1 pueda adivinar:");
+        }
+
+        numeroAdivinarJugador2 = parseInt(numeroAdivinarJugador2); // El número brindado por el jugador pasa a valer un número entero y no un simple texto
+        adivinaNumero.disabled = false; // Una vez que el jugador ya haya brindado un número para adivinar, no puede brindar otro
+        iniciarJuego.disabled = true; // Al haber un número para adivinar, el jugador ya puede brindar el número que cree que es
 
     } else if (turnoJugador == 2) {
 
         numeroAdivinarJugador1 = prompt("Jugador 1, elija un número del 1 al 10 para que el Jugador 2 pueda adivinar:");
+
+        while((numeroAdivinarJugador1 > 10) || (numeroAdivinarJugador1 < 1)){
+             numeroAdivinarJugador1 = prompt("Por favor, Jugador 1, elija un número del 1 al 10 para que el Jugador 2 pueda adivinar:");
+        }
+
         numeroAdivinarJugador1 = parseInt(numeroAdivinarJugador1);
         adivinaNumero.disabled = false;
         iniciarJuego.disabled = true;
 
     }
-
-
 
 }
 
@@ -82,7 +88,7 @@ function comprobarGanador() {
 
         temporizador = setInterval(() => {
             segundosRestantes--;
-            tiempoRestanteTexto.innerHTML = `El siguiente turno empezará en ${segundosRestantes} segundos`;
+            tiempoRestanteTexto.innerHTML = `El siguiente turno empezara en ${segundosRestantes} segundos`;
             adivinaNumero.disabled = true;
 
             if (segundosRestantes <= 0) {
@@ -123,7 +129,7 @@ function comprobarGanador() {
 
             temporizador = setInterval(() => {
                 segundosRestantes--;
-                tiempoRestanteTexto.innerHTML = `La siguiente ronda empezará en ${segundosRestantes} segundos`;
+                tiempoRestanteTexto.innerHTML = `La siguiente ronda empezara en ${segundosRestantes} segundos`;
 
                 if (segundosRestantes <= 0) {
                     pausarTemporizador();
@@ -151,7 +157,7 @@ function comprobarGanador() {
 
                 temporizador = setInterval(() => {
                 segundosRestantes--;
-                tiempoRestanteTexto.innerHTML = `La siguiente ronda empezará en ${segundosRestantes} segundos`;
+                tiempoRestanteTexto.innerHTML = `La siguiente ronda empezara en ${segundosRestantes} segundos`;
 
                 if (segundosRestantes <= 0) {
                     pausarTemporizador();
@@ -188,7 +194,7 @@ function comprobarGanador() {
 
                 temporizador = setInterval(() =>{
                     segundosRestantes--;
-                    tiempoRestanteTexto.innerHTML = `El juego ha terminado, se volverá a la página principal en ${segundosRestantes} segundos`;
+                    tiempoRestanteTexto.innerHTML = `El juego ha terminado, se volvera a la pagina principal en ${segundosRestantes} segundos`;
                     adivinaNumero.disabled = false;
                     
                     if(segundosRestantes <=0){

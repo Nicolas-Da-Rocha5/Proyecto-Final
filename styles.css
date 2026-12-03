@@ -1,264 +1,246 @@
+/* General */
 
-@font-face {
-  font-family:"ADELIA";
-  src: url("fuentes/ADELIA.otf")
+    /* Fuente Personalizada (DaFont) */
 
-}
+    @font-face{
+        font-family: "ADELIA";
+        src: url("fuentes/ADELIA.otf");
+    }
 
-html {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
+    /* Estilos Generales */
 
-body {
-    display: flex;
-    flex: auto; /* El contenido del body se centra automáticamente */
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    margin: 0;
-    padding: 8px 16px;
-    overflow-x: hidden; /* Se desborda la imagen de fondo, por lo que se utiliza esto para que se recorte aquello que se desborda */
-    background-image: url("imagenes/fondo3.avif"); 
-    background-size: cover; /* La imagen cubre todo el fondo de la página */
-    background-position: center; /* La imagen se encuentra posicionada a partir del centro de la página */
-    background-attachment: fixed; /* Cada vez que se scrollea, la imagen se mantiene fija */
-}
+    body{
+        display: flex;
+        flex-direction: column;
+        align-items:center;
+        justify-content: center;
+        width: 100%;
+        flex: auto; /* Todo lo que provenga del contenedor, en este caso el body, ocupará todo el espacio del body y se estira o encoge dependiendo el lugar */
+        margin: 0;
+        background-image: url("imagenes/fondo3.avif");
+        background-size: cover; /* Que la imagen de fondo cubra toda la pantalla */
+        background-position: center; /* La imagen de fondo se centra en la pantalla */
+        background-attachment: fixed; /* La imagen de fondo se mantiene fija sin importar que se scrollee */
+        overflow-x: hidden; /* Se recorta aquello que supere el ancho de la pantalla */
+    }
 
-h1 {
-    text-align: center;
-    font-size: 28px;
-    font-family:"ADELIA";
-    color: #fffa00;
-    margin: 7px;
-}
+    h1{
+        font-family: "ADELIA";
+        font-size: 28px;
+        color: #fffa00;
+        text-align: center;
+        margin-top: 80px;
+    }
 
-h2 {
-    text-align: center;
-    color: #ffbb00;
-    font-size: 18px;
-    font-family:"ADELIA";
-    margin:8px;
-}
+    h2{
+        font-family: "ADELIA";
+        font-size: 18px;
+        color: #ffbb00;
+        text-align:center;
+    }
 
-p {
-    text-align: center;
-    margin: 6px;
-    font-family:"ADELIA";
-    font-size: 20px;
-    font-weight: bold;
-    color: #c0ffec;
-}
+    p{
+      font-family: "ADELIA";
+      font-size: 20px;
+      font-weight: bold;
+      color: #c0ffec;
+      text-align: center;
+      margin: 6px;  
+    }
+    
+    p:empty{ /* Se utiliza para que los párrafos vacíos no posean un margen y dejen espacios vacíos en la página */
+        display:none;
+    }
 
+    button{
+        font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        font-size: 16px;
+        font-weight: bold; /* Negrita */
+        border-radius:35px;
+        transition: all 0.3s;
+        padding: 3px;
+        margin: 3px;
+        cursor: pointer; /* Cuando se coloca el cursor sobre el botón, pasa a apuntar */
+    }
 
-p:empty {
-    display: none;
-}
+    img{
+        display: block; /* Se elimina el espacio debajo */
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Llena el ancho y alto del contenedor */
+        border-radius: 35px;
+    }
 
-button {
-    width: 85%;
-    margin: 4px;
-    padding: 6px;
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-    font-size: 16px;
-    font-weight: bold;
-    border-radius: 35px;
-    transition: all 0.3s;
-}
+/* Página Principal (index.html) */
 
-img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border-radius: 35px;
-    object-fit: cover;
-}
+    .seleccionarJuego{
+        width:95%;
+        height: auto;
+        display: flex;
+        flex-direction: row;
+        align-items:center;
+        justify-content: center;
+        margin: 5px;
+        padding: 30px;
+        gap: 20px; /* Separación de los elementos que se encuentran en su interior */
+    }
+    
+    .btnSeleccionarJuego{
+        flex: auto;
+        width:300px;
+        height:250px;
+        margin:0;
+        padding:4px;
+        transition: all 0.8s;
+        border: 5px solid #1F51FF;
+    }
 
-/* PIEDRA, PAPEL O TIJERA */
-.botonesPiedraPapelTijera {
-    display: flex;
-    flex: auto;
-    width: 100%;
-    min-height: 0;
-    margin: 2px 0;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-}
+    .btnSeleccionarJuego:hover{
+        width:400px;
+        transition: all 0.8s;
+    }
 
-.contenedorBotones {
-    display: flex;
-    flex: auto;
-    flex-direction: column;
-    width: 45%;
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-}
+    .btnSeleccionarJuego:hover img{
+        width: 380px;
+        transition: all 0.8s;
+    }
 
-.botonesJ1, .botonesJ2 {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    flex: auto;
-    width: 90px;
-    height: 75px;
-    min-height: 0;
-    margin: 2px 0;
-    padding: 4px;
-    font-size: 10px;
-}
+    .btnSeleccionarJuego img{
+        width: 280px;
+        height: 230px;
+        transition: all 0.8s;
+    }
 
-.botonesJ1 img, .botonesJ2 img {
-    width: 100%;
-    height: 65%;
-    object-fit: contain;
-}
+    .btnMinijuego{
+        width: 45%;
+        height: auto;
+        font-family:"ADELIA";
+        font-size:20px;
+        border: 5px solid #ffbb00;
+        background-color:#ffeb00;
+        padding: 8px;
+        transition: all 0.8s;
+    }
 
-.botonesJ2 {
-    border: 5px solid #ff0d0d;
-    background-color: #ff8787;
-}
+    .btnMinijuego:hover{
+        width: 55%;
+    }
 
-.botonesJ1:hover, .botonesJ2:hover {
-    width: 95%;
-}
+/* Adivina El Número */
 
-#btnIniciarJuego {
-    flex: auto;
-    margin: -5px 0 4px;
-    width: 85%;
-    padding: 7px 12px;
-    border: 5px solid #ffbb00;
-    background-color: #00c8ff;
-    font-family: broadway;
-    font-size: 18px;
-}
+    .tituloAdivinaNumero{
+        margin-top:180px;
+    }
 
-#btnIniciarJuego:hover {
-    width: 95%;
-}
+    .textoIntroduccionAdivina{
+        padding-top: 4px;
+        font-size: 14px;
+        margin-bottom:5px;
+    }
 
-footer {
-    display: flex;
-    flex: auto;
-    flex-direction: row;
-    width: 100%;
-    margin: 0;
-    padding: 4px 10px;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    border-top: 4px solid #ffbb00;
-    border-bottom: 4px solid #ffbb00;
-    background-color: #00c8ff;
-}
+    .botonesAdivina{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content: center;
+        flex: auto;
+        width: 50%;
+        height: 70px;
+        border: 5px solid #ffbb00;
+        background-color: #00c8ff;
+        font-size: 18px;
+        padding: 8px;
+    }
 
-footer p {
-    margin: 2px;
-    font-size: 11px;
-}
+    #adivina {
+        margin-top: 20px;
+        margin-bottom: 15px;
+    }
 
-.contenedorPuntaje {
-    display: flex;
-    flex: auto;
-    flex-direction: column;
-    margin: 0;
-    padding: 2px;
-    align-items: center;
-    justify-content: center;
-}
+    #adivina, #adivinaNumero {
+        transition: all 0.8s;
+    }
 
-/* ADIVINA EL NÚMERO */
-.botones {
-    display: flex;
-    flex: auto;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 50%;
-    height: 70px;
-    min-height: 0;
-    padding: 8px;
-    border: 5px solid #ffbb00;
-    background-color: #00c8ff;
-    font-size: 18px;
-}
+    #adivina:hover, #adivinaNumero:hover {
+        width: 65%;
+        transition: all 0.8s;
+    }
 
-#adivina {
-    margin-top: 8px;
-    margin-bottom: 4px;
-}
+/* Piedra, Papel o Tijera */
 
-#adivina, #adivinaNumero {
-    transition: all 0.3s;
-}
+    .tituloPiedraPapelTijera{
+        margin: 20px;
+    }
 
-#adivina:hover, #adivinaNumero:hover {
-    width: 95%;
-    transition: all 0.3s;
-}
+    .botonesPiedraPapelTijera{
+        display:flex;
+        flex:auto;
+        width:100%;
+        height:auto;
+        flex-direction:row;
+        align-items:center;
+        justify-content:center;
+        gap:25px;
+    }
 
-.desc {
-    padding-top: 4px;
-    font-size: 14px;
+    .contenedorBotones{
+        display:flex;
+        flex:auto;
+        width:45%;
+        height:100%;
+        flex-direction:column;
+        align-items:center;
+        justify-content: center;
+        transition: all 0.8s;
+    }
 
+    .contenedorFinalBotones{
+        display:flex;
+        flex:auto;
+        flex-direction:row;
+        align-items:center;
+        justify-content:center;
+    }
 
-.inp {
-    font-size:26px;
-    padding: 10px;
-}
+    .contenedorFinalBotones button:hover{
+        width: 55%;
+        transition: all 0.8s;
+    }
 
-.botonselec {
-    display: flex;
-    flex: auto;
-    width: 100%;
-    padding: 40px;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-}
+    .botonesJ1, .botonesJ2{
+        flex:auto;
+        width:175px;
+        height:150px;
+    }
 
-.piedrajuego, .numerojuego {
-    flex: auto;
-    width:200px;
-    height:150px;
-    margin: 0;
-    padding: 4px;
-    border: 5px solid #1F51FF ;
-    transition: all 0.3s;
-}
+    #btnIniciarJuego{
+        flex:auto;
+        width:85%;
+        font-family: broadway;
+        font-size: 18px;
+        border: 5px solid #ffbb00;
+        background-color: #00c8ff;
+        margin: 10px 0 4px;
+        transition: all 0.8s;
+    }
 
-.piedrajuego:hover, .numerojuego:hover {
-    width: 300px;
-}
+    #btnIniciarJuego:hover{
+        width:95%;
+        transition: all 0.8s;
+    }
 
-.msj {
-    font-size: 13px;
-    font-family: Arial, Helvetica, sans-serif;
-    margin: 4px;
-}
-
-.btnMinijuego{
-    width:500px;
-    height:60px;
-    padding: 8px;
-    border: 5px solid #ffbb00;
-    background-color:#ffeb00;
-    font-family:"ADELIA";
-    font-size:20px;
-    transition: all 0.3s;
-}
-
-.btnMinijuego:hover{}
-    width: 100%;
-    transition: all 0.3s;
-}
+    footer{
+        display:flex;
+        flex:auto;
+        width:100%;
+        height:auto;
+        flex-direction: row;
+        align-items:center;
+        justify-content: center;
+        background-color: #00c8ff;
+        border-top: 4px solid #ffbb00;
+        border-bottom: 4px solid #ffbb00;
+        gap: 25px;
+        padding: 4px 10px;
+        margin-top: 10px;
+    }
